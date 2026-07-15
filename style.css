@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: black;
+    color: white;
+}
+
+
+/* ================= HEADER & NAV ================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background-color: rgba(0, 0, 0, 0.8);
+    /* Thêm nền mờ để không đè nội dung */
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 3rem;
+    color: #b74b4b;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    font-size: 1.8rem;
+    color: white;
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+    color: #b74b4b;
+    border-bottom: 3px solid #b74b4b;
+}
+
+
+/* ================= SECTION HOME ================= */
+
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 2rem;
+    /* Tăng padding-top để tránh Header che */
+}
+
+.home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Căn giữa theo chiều dọc */
+    gap: 8rem;
+    background-color: black;
+}
+
+.home-content {
+    max-width: 60rem;
+    /* Giới hạn độ rộng chữ để cân đối hơn */
+}
+
+.home-content h1 {
+    font-size: 5.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home-content h3 {
+    font-size: 3.2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+span {
+    color: #b74b4b;
+}
+
+.home-content p {
+    font-size: 1.6rem;
+    margin: 2rem 0 3rem;
+    line-height: 1.6;
+    color: #ccc;
+    /* Đổi màu chữ mô tả cho dễ đọc */
+}
+
+
+/* Sửa lại kích thước và tỷ lệ ảnh chuẩn không bị dẹt */
+
+.home-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-img img {
+    width: 32vw;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    /* Đảm bảo ảnh luôn giữ tỉ lệ tròn 1:1 */
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 25px #b74b4b;
+    transition: 0.3s ease;
+}
+
+.home-img img:hover {
+    box-shadow: 0 0 50px #b74b4b;
+}
+
+
+/* Social icons & Button */
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    background-color: transparent;
+    border: 0.2rem solid #b74b4b;
+    font-size: 2rem;
+    border-radius: 50%;
+    margin: 0 1.5rem 3rem 0;
+    transition: 0.3s ease;
+    color: #b74b4b;
+}
+
+.social-icons a:hover {
+    color: black;
+    transform: scale(1.2) translateY(-5px);
+    background-color: #b74b4b;
+    box-shadow: 0 0 25px #b74b4b;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background-color: black;
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    color: #b74b4b;
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    border: 2px solid #b74b4b;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background-color: #b74b4b;
+    color: black;
+    box-shadow: 0 0 25px #b74b4b;
+}
+
+
+/* Typing Effect */
+
+.typing-text {
+    font-size: 3.2rem;
+    font-weight: 600;
+}
+
+.typing-text span {
+    position: relative;
+    color: #b74b4b;
+}
+
+.typing-text span::before {
+    content: "Software Developer";
+    animation: words 20s infinite linear;
+}
+
+.typing-text span::after {
+    content: "";
+    position: absolute;
+    right: -8px;
+    top: 10%;
+    width: 3px;
+    height: 80%;
+    background-color: #b74b4b;
+    animation: cursor 0.8s infinite alternate;
+}
+
+@keyframes cursor {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes words {
+    0%,
+    20% {
+        content: "Web Developer";
+    }
+    21%,
+    40% {
+        content: "Software Developer";
+    }
+    41%,
+    60% {
+        content: "Web Designer";
+    }
+    61%,
+    80% {
+        content: "Normal Person";
+    }
+    81%,
+    100% {
+        content: "Coding Enthusiast";
+    }
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 995px) {
+    header {
+        padding: 2rem 5%;
+    }
+    section {
+        padding: 10rem 5% 2rem;
+    }
+    .home {
+        flex-direction: column-reverse;
+        /* Đưa ảnh lên trên, chữ xuống dưới trên điện thoại */
+        gap: 4rem;
+        text-align: center;
+    }
+    .home-content h1 {
+        font-size: 4rem;
+    }
+    .home-content h3 {
+        font-size: 2.4rem;
+    }
+    .home-img img {
+        width: 60vw;
+        max-width: 300px;
+    }
+}
